@@ -1,0 +1,32 @@
+@model IReadOnlyCollection<Product>
+@{
+    ViewData["Title"] = "Shop Shirts";
+}
+
+<h1>Shop Football Shirts</h1>
+<p>Filter by category:</p>
+<div class="filter-links">
+    <a asp-action="Index">All</a>
+    <a asp-action="Index" asp-route-category="Classic">Classic</a>
+    <a asp-action="Index" asp-route-category="Latest">Latest</a>
+    <a asp-action="Index" asp-route-category="All-Time Favorite">All-Time Favorites</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>No products found for the selected category.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var product in Model)
+        {
+            <article class="card">
+                <h3>@product.Name</h3>
+                <p><strong>Team:</strong> @product.ClubOrCountry</p>
+                <p><strong>Category:</strong> @product.Category</p>
+                <p><strong>Price:</strong> @product.Price.ToString("C")</p>
+            </article>
+        }
+    </div>
+}
